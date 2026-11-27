@@ -12,7 +12,8 @@ Retrieved 2026-11-27.
   permission" — **no explicit redistribution license from upstream**. Use for
   reference; commercial redistribution requires the data owner's permission.
 
-## 2. Perth Mint Spot — `perth_silver_spot.csv`, `perth_gold_spot.csv` (`perth_mint_spot`)
+## 2. Perth Mint Spot — `perth_silver_historic.csv`, `perth_gold_historic.csv`,
+##    `perth_silver_2016_2021.csv`, `perth_gold_2016_2021.csv` (`perth_mint_spot`)
 
 - Coverage: 1991-06-21 → 2021-12-31 (rows in the upstream files exist from
   1968, but before 1991-06-21 they carry AUD quotes only — no USD column —

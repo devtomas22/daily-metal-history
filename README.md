@@ -34,7 +34,8 @@ Source precedence (a date keeps its higher-priority source; no per-cell mixing):
 ## Per-source raw files (committed)
 
 - `lbma_silver_fix.csv` — from about.ag
-- `perth_silver_spot.csv`, `perth_gold_spot.csv` — date,usd_bid,usd_ask,usd_mid
+- `perth_silver_historic.csv`, `perth_gold_historic.csv`,
+  `perth_silver_2016_2021.csv`, `perth_gold_2016_2021.csv` — date,usd_bid,usd_ask,usd_mid
 - `currencyapi_silver.csv`, `currencyapi_gold.csv`
 
 ## Update

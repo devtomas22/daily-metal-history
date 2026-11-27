@@ -1,0 +1,34 @@
+# auth/provider.nasdaq.txt — Nasdaq Data Link authentication
+
+## Status: NOT REGISTERED (decision 2026-11-27)
+
+The plan to register a free Nasdaq Data Link account was abandoned after
+verification showed the service can no longer provide the target data:
+
+1. docs.data.nasdaq.com retired 2026-08-31 ("please bookmark our new Data
+   Access Tools page").
+2. The free open-data library was gutted — the remaining catalogue is
+   exchange/venue feeds plus paid products; LBMA metal files moved into
+   "Nasdaq Data Link Files" over SFTP (paid) on 2026-07-01.
+3. The old domain is DNS-dead: nasdaqdatalink.com apex still has A records
+   (44.232.173.249, 52.40.42.113) but api.* and data.* subdomains return
+   NXDOMAIN/SERVFAIL globally (registrar SOA: launch1.spaceship.net).
+4. data.nasdaq.com dataset API answered 403 (Incapsula bot wall) for the
+   LBMA/SILVER REST path.
+
+Work carried out instead: this repo stitches the daily metals history from
+about.ag (London Silver Fix), The Perth Mint spot CSVs and
+@fawazahmed0/currency-api — see ATTRIBUTION.md.
+
+## If registration ever becomes possible again
+
+- Signup endpoint (historical): https://data.nasdaqdatalink.com/sign-up
+  — account also via nasdaq.com SSO; free accounts get a personal API key.
+- Credential shape: 24-char API key, passed as `?api_key=<key>` or
+  header `x-api-key` per endpoint docs. For the retired Quandl-style REST:
+  https://api.nasdaqdatalink.com/api/v3/datasets/LBMA/SILVER/data.csv?api_key=...
+- DNS note: when the domain resolved NXDOMAIN above, resolvers were doing
+  strict DNSSEC on a broken zone; a `curl --resolve host:443:<IP>` obtained
+  via DoH (`?name=...&cd=true`) may be needed if the zone stays broken.
+- The API key itself would go here (never committed): chmod 600 this file if
+  you ever paste one, and keep auth/ out of git tracking.
